@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep the portfolio as a single root route and centralize editable navigation, project, contact and CV links in `src/site-config.ts` so updates stay consistent.
