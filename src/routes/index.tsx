@@ -27,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import vulnReportScreenshot from "@/assets/vulnreport-ai.png.asset.json";
 
 import { createContactMailto } from "@/lib/contact";
 import { siteConfig } from "@/site-config";
@@ -161,6 +162,7 @@ type Project = {
   linkKey?: keyof typeof siteConfig.links.projects;
   linkLabel?: string;
   wide?: boolean;
+  screenshot?: string;
 };
 
 const projects: Project[] = [
@@ -177,15 +179,16 @@ const projects: Project[] = [
     wide: true,
   },
   {
-    title: "AfriLens Report Generator",
+    title: "VulnReport AI",
     problem:
       "Vulnerability scan results are time-consuming to interpret and hard to explain to non-technical stakeholders.",
     done:
       "Built a scan-reporting workflow that parses Nessus, CSV and XLSX findings, groups issues, calculates a severity-weighted risk summary, and prepares remediation guidance with keyword-matched African-context explanations.",
     tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "PapaParse", "SheetJS"],
+    screenshot: vulnReportScreenshot.url,
     outcome:
       "Turns scan findings into a prioritised report structure with remediation guidance and contextual explanations.",
-    linkKey: "afriLens",
+    linkKey: "vulnReport",
     linkLabel: "View the code on GitHub",
     wide: true,
   },
@@ -205,8 +208,6 @@ const projects: Project[] = [
     done: "Ran Nessus scans, checked key findings by hand and confirmed open services with Nmap.",
     tools: ["Nessus", "Nmap"],
     outcome: "A prioritised fix list with clear remediation steps.",
-    linkKey: "github",
-    linkLabel: "See my GitHub",
   },
   {
     title: "Network Monitoring & Threat Detection",
@@ -268,95 +269,6 @@ const certifications = [
   },
   { name: "Computer Networking", organisation: "Alison", date: "Nov 2022" },
 ];
-
-function NetworkDiagram() {
-  return (
-    <div className="network-panel glass-panel" aria-label="Secure hub-and-spoke network diagram">
-      <div className="network-panel-heading">
-        <div>
-          <span className="eyebrow">NETWORK TOPOLOGY</span>
-          <h2>Secure hub-and-spoke</h2>
-        </div>
-        <span className="live-indicator"><span /> segmented</span>
-      </div>
-      <svg
-        className="network-diagram"
-        viewBox="0 0 560 440"
-        role="img"
-        aria-labelledby="network-title network-description"
-      >
-        <title id="network-title">Secure hub-and-spoke network</title>
-        <desc id="network-description">
-          An Azure virtual network connects through a central firewall to Internet, Identity, Core,
-          Monitoring and Workloads.
-        </desc>
-        <defs>
-          <radialGradient id="hub-glow">
-            <stop offset="0%" stopColor="var(--teal)" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="var(--teal)" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle className="diagram-halo" cx="280" cy="222" r="105" fill="url(#hub-glow)" />
-        <path className="network-line" d="M280 75 L280 172" />
-        <path className="network-line" d="M232 220 L126 220" />
-        <path className="network-line" d="M328 220 L434 220" />
-        <path className="network-line" d="M246 258 L172 335" />
-        <path className="network-line" d="M314 258 L388 335" />
-        <path className="network-line" d="M280 270 L280 348" />
-        <circle className="network-packet packet-top">
-          <animateMotion dur="3.4s" repeatCount="indefinite" path="M280 75 L280 172" />
-        </circle>
-        <circle className="network-packet packet-left">
-          <animateMotion dur="3.8s" repeatCount="indefinite" path="M232 220 L126 220" />
-        </circle>
-        <circle className="network-packet packet-right">
-          <animateMotion dur="4.2s" repeatCount="indefinite" path="M328 220 L434 220" />
-        </circle>
-        <g className="diagram-cloud">
-          <rect x="207" y="18" width="146" height="58" rx="17" />
-          <path d="M250 54a11 11 0 0 1 1-22 16 16 0 0 1 31-2 12 12 0 0 1 2 24h-34Z" />
-          <text x="292" y="44">AZURE VNET</text>
-          <text className="diagram-sub-label" x="292" y="59">private cloud</text>
-        </g>
-        <g className="diagram-hub">
-          <circle cx="280" cy="220" r="49" />
-          <path className="hub-shield" d="M280 185 299 193v16c0 13-8 22-19 29-11-7-19-16-19-29v-16l19-8Z" />
-          <path className="hub-check" d="m271 210 6 6 12-13" />
-          <text x="280" y="287">FIREWALL</text>
-        </g>
-        <g className="diagram-node">
-          <rect x="17" y="190" width="110" height="59" rx="14" />
-          <circle cx="39" cy="219" r="7" />
-          <text x="53" y="223">Internet</text>
-        </g>
-        <g className="diagram-node">
-          <rect x="433" y="190" width="110" height="59" rx="14" />
-          <circle cx="455" cy="219" r="7" />
-          <text x="469" y="223">Identity</text>
-        </g>
-        <g className="diagram-node diagram-small-node">
-          <rect x="117" y="328" width="110" height="52" rx="13" />
-          <circle cx="139" cy="354" r="6" />
-          <text x="153" y="358">Core</text>
-        </g>
-        <g className="diagram-node diagram-small-node">
-          <rect x="333" y="328" width="110" height="52" rx="13" />
-          <circle cx="355" cy="354" r="6" />
-          <text x="369" y="358">Monitoring</text>
-        </g>
-        <g className="diagram-node diagram-small-node">
-          <rect x="225" y="348" width="110" height="52" rx="13" />
-          <circle cx="247" cy="374" r="6" />
-          <text x="261" y="378">Workloads</text>
-        </g>
-      </svg>
-      <div className="network-legend">
-        <span><i className="legend-dot legend-teal" /> trusted segment</span>
-        <span><i className="legend-dot legend-blue" /> monitored path</span>
-      </div>
-    </div>
-  );
-}
 
 function Index() {
   const [activeSection, setActiveSection] = useState("top");
@@ -433,7 +345,7 @@ function Index() {
               </a>
             ))}
           </nav>
-          <a className="header-download" href={siteConfig.cvFile} download={siteConfig.cvFilename}>
+          <a className="header-download" href={siteConfig.cvFile} target="_blank" rel="noreferrer">
             <Download size={15} aria-hidden="true" />
             <span>Download CV</span>
           </a>
@@ -466,7 +378,7 @@ function Index() {
               {item.label}<ArrowRight size={15} aria-hidden="true" />
             </a>
           ))}
-          <a className="mobile-download" href={siteConfig.cvFile} download={siteConfig.cvFilename}>
+          <a className="mobile-download" href={siteConfig.cvFile} target="_blank" rel="noreferrer">
             <Download size={15} aria-hidden="true" /> Download CV
           </a>
         </nav>
@@ -486,7 +398,7 @@ function Index() {
                 Building secure, scalable, and resilient cloud and network infrastructures.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href={siteConfig.cvFile} download={siteConfig.cvFilename}>
+                <a className="button button-primary" href={siteConfig.cvFile} target="_blank" rel="noreferrer">
                   <ArrowDownToLine size={17} aria-hidden="true" /> Download CV
                 </a>
                 <a className="button button-outline" href={siteConfig.links.projectsSection}>
@@ -499,10 +411,6 @@ function Index() {
                   <span key={skill}>{skill}</span>
                 ))}
               </div>
-            </div>
-            <div className="hero-visual" data-reveal>
-              <NetworkDiagram />
-              <div className="hero-footnote"><ShieldCheck size={16} aria-hidden="true" /> Security at every layer</div>
             </div>
           </div>
           <a className="scroll-cue" href="#about" aria-label="Scroll to About me">
@@ -593,16 +501,29 @@ function Index() {
                   key={project.title}
                   data-reveal
                 >
-                  <div className="project-preview">
-                    <div className="preview-window-bar"><i /><i /><i /><span>PROJECT / {String(index + 1).padStart(2, "0")}</span></div>
-                    <div className="preview-graphic" aria-hidden="true">
-                      <span className="preview-ring ring-one" />
-                      <span className="preview-ring ring-two" />
-                      <span className="preview-node"><ShieldCheck size={24} /></span>
-                      <span className="preview-line line-one" /><span className="preview-line line-two" />
-                      <span className="preview-line line-three" />
-                    </div>
-                    <span className="preview-caption">Project screenshot placeholder</span>
+                  <div className={`project-preview${project.screenshot ? " project-preview-with-image" : ""}`}>
+                    {project.screenshot ? (
+                      <img
+                        className="project-preview-image"
+                        src={project.screenshot}
+                        alt={`${project.title} application screenshot`}
+                        width={1083}
+                        height={850}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <>
+                        <div className="preview-window-bar"><i /><i /><i /><span>PROJECT / {String(index + 1).padStart(2, "0")}</span></div>
+                        <div className="preview-graphic" aria-hidden="true">
+                          <span className="preview-ring ring-one" />
+                          <span className="preview-ring ring-two" />
+                          <span className="preview-node"><ShieldCheck size={24} /></span>
+                          <span className="preview-line line-one" /><span className="preview-line line-two" />
+                          <span className="preview-line line-three" />
+                        </div>
+                        <span className="preview-caption">Project screenshot placeholder</span>
+                      </>
+                    )}
                   </div>
                   <div className="project-content">
                     <div className="project-title-row">
@@ -729,7 +650,7 @@ function Index() {
                 share with your hiring team.
               </p>
               <div className="cv-actions">
-                <a className="button button-primary" href={siteConfig.cvFile} download={siteConfig.cvFilename}>
+                <a className="button button-primary" href={siteConfig.cvFile} target="_blank" rel="noreferrer">
                   <Download size={16} aria-hidden="true" /> Download CV (PDF)
                 </a>
                 <a className="button button-outline" href={siteConfig.links.contactSection}>Get in touch</a>
@@ -756,7 +677,7 @@ function Index() {
                 <div className="resume-block"><h4>Cloud</h4><p>Microsoft Azure · AWS · Virtualization · Cloud Security</p></div>
                 <div className="resume-block"><h4>Networking</h4><p>TCP/IP · Routing &amp; Switching · DNS · DHCP · VLANs · VPN</p></div>
                 <div className="resume-block"><h4>Security</h4><p>Vulnerability Assessment · Threat Detection · Incident Response · Nessus · Wireshark</p></div>
-                <div className="resume-block"><h4>Projects</h4><p>Library Management System · AfriLens Report Generator · Enterprise Network Design</p></div>
+                <div className="resume-block"><h4>Projects</h4><p>Library Management System · VulnReport AI · Enterprise Network Design</p></div>
                 <div className="resume-block"><h4>Certifications</h4><p>Azure Fundamentals · AWS Cloud Practitioner · Fortinet NSE 1 &amp; 2 · Cyber Shujaa</p></div>
                 <div className="resume-block"><h4>Education</h4><p>BSc. Electronics (2nd Upper) · South Eastern Kenya University</p></div>
                 <div className="resume-footer"><span>Cloud &amp; Network</span><span>Cybersecurity</span></div>

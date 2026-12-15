@@ -427,8 +427,7 @@ textarea {
 .hero-layout {
   display: grid;
   align-items: center;
-  gap: clamp(42px, 7vw, 100px);
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.94fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .hero-copy {
@@ -553,11 +552,6 @@ textarea {
   font: 400 0.65rem/1.2 var(--font-mono);
 }
 
-.hero-visual {
-  position: relative;
-  min-width: 0;
-}
-
 .glass-panel {
   border: 1px solid color-mix(in oklab, var(--cyan) 16%, transparent);
   background: color-mix(in oklab, var(--surface) 90%, transparent);
@@ -565,180 +559,12 @@ textarea {
   backdrop-filter: blur(16px);
 }
 
-.network-panel {
-  position: relative;
-  padding: 23px 24px 17px;
-  border-radius: 19px;
-  background:
-    radial-gradient(ellipse at 50% 48%, color-mix(in oklab, var(--blue) 7%, transparent), transparent 58%),
-    color-mix(in oklab, var(--surface) 88%, transparent);
-}
-
-.network-panel-heading,
-.network-legend {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.network-panel-heading h2 {
-  margin: 7px 0 0;
-  font: 500 0.96rem var(--font-heading);
-}
-
-.network-panel-heading .eyebrow {
-  font-size: 0.59rem;
-}
-
-.live-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--muted-foreground);
-  font: 400 0.59rem var(--font-mono);
-}
-
-.live-indicator span,
 .status-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--teal);
   box-shadow: 0 0 12px color-mix(in oklab, var(--teal) 80%, transparent);
-}
-
-.network-diagram {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 5px auto 0;
-  overflow: visible;
-}
-
-.network-line {
-  fill: none;
-  stroke: color-mix(in oklab, var(--blue) 60%, transparent);
-  stroke-dasharray: 4 7;
-  stroke-width: 1.25;
-  animation: dash-flow 13s linear infinite;
-}
-
-.network-packet {
-  fill: var(--cyan);
-  filter: drop-shadow(0 0 5px var(--cyan));
-}
-
-.network-packet circle,
-circle.network-packet {
-  r: 3px;
-}
-
-.diagram-cloud rect,
-.diagram-node rect {
-  fill: color-mix(in oklab, var(--surface-strong) 90%, transparent);
-  stroke: color-mix(in oklab, var(--cyan) 32%, transparent);
-  stroke-width: 1;
-}
-
-.diagram-cloud path {
-  fill: none;
-  stroke: var(--blue);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.diagram-cloud text,
-.diagram-node text,
-.diagram-hub text {
-  fill: var(--foreground);
-  font: 500 11px var(--font-body);
-}
-
-.diagram-cloud text {
-  fill: var(--cyan);
-  font: 500 8px var(--font-mono);
-}
-
-.diagram-cloud .diagram-sub-label {
-  fill: var(--muted-foreground);
-  font-size: 7px;
-}
-
-.diagram-node circle {
-  fill: color-mix(in oklab, var(--teal) 80%, transparent);
-  filter: drop-shadow(0 0 5px color-mix(in oklab, var(--teal) 60%, transparent));
-}
-
-.diagram-small-node text {
-  font-size: 10px;
-}
-
-.diagram-hub circle {
-  fill: color-mix(in oklab, var(--teal) 10%, var(--surface));
-  stroke: color-mix(in oklab, var(--teal) 75%, transparent);
-  stroke-width: 1.4;
-}
-
-.diagram-hub .hub-shield,
-.diagram-hub .hub-check {
-  fill: none;
-  stroke: var(--teal);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
-}
-
-.diagram-hub .hub-check {
-  stroke: var(--cyan);
-}
-
-.diagram-hub text {
-  fill: var(--teal);
-  font: 500 8px var(--font-mono);
-  letter-spacing: 1px;
-  text-anchor: middle;
-}
-
-.network-legend {
-  justify-content: flex-start;
-  gap: 22px;
-  padding-top: 8px;
-  border-top: 1px solid color-mix(in oklab, var(--cyan) 10%, transparent);
-  color: var(--muted-foreground);
-  font: 400 0.58rem var(--font-mono);
-}
-
-.network-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.legend-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-}
-
-.legend-blue {
-  background: var(--blue);
-}
-
-.hero-footnote {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  color: var(--muted-foreground);
-  font: 400 0.63rem var(--font-mono);
-}
-
-.hero-footnote svg {
-  color: var(--teal);
 }
 
 .scroll-cue {
@@ -1014,6 +840,20 @@ circle.network-packet {
 
 .project-wide .project-preview {
   min-height: 204px;
+}
+
+.project-preview.project-preview-with-image {
+  height: clamp(210px, 30vw, 360px);
+  min-height: 0;
+}
+
+.project-preview-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .preview-window-bar {
@@ -1889,10 +1729,6 @@ circle.network-packet {
   transform: translateY(0);
 }
 
-@keyframes dash-flow {
-  to { stroke-dashoffset: -44; }
-}
-
 @keyframes scroll-tick {
   0%, 100% { opacity: 0.35; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(5px); }
@@ -1919,11 +1755,6 @@ circle.network-packet {
   .header-download {
     padding-inline: 10px;
     font-size: 0.66rem;
-  }
-
-  .hero-layout {
-    gap: 38px;
-    grid-template-columns: minmax(0, 1fr) minmax(350px, 0.9fr);
   }
 
   .expertise-grid {
@@ -2004,11 +1835,6 @@ circle.network-packet {
 
   .hero-copy h1 {
     font-size: clamp(3.4rem, 11vw, 5.4rem);
-  }
-
-  .hero-visual {
-    width: min(100%, 600px);
-    margin-inline: auto;
   }
 
   .about-layout {
@@ -2119,31 +1945,6 @@ circle.network-packet {
   .hero-chips span {
     padding: 6px 8px;
     font-size: 0.57rem;
-  }
-
-  .network-panel {
-    padding: 17px 12px 13px;
-  }
-
-  .network-panel-heading {
-    padding-inline: 5px;
-  }
-
-  .network-panel-heading h2 {
-    font-size: 0.85rem;
-  }
-
-  .network-panel-heading .eyebrow {
-    font-size: 0.52rem;
-  }
-
-  .live-indicator {
-    font-size: 0.52rem;
-  }
-
-  .network-legend {
-    gap: 14px;
-    font-size: 0.51rem;
   }
 
   .scroll-cue {
@@ -2384,15 +2185,6 @@ circle.network-packet {
 
   .hero-actions .button svg {
     width: 14px;
-  }
-
-  .network-panel {
-    padding-inline: 8px;
-  }
-
-  .network-legend {
-    gap: 9px;
-    font-size: 0.47rem;
   }
 
   .footer-main {
